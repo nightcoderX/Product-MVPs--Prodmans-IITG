@@ -1,0 +1,40 @@
+﻿ASSUMPTIONS & CONFIGURATION,,,
+Blue values are editable. Keep a record of changes before using outputs in the case deck.,,,
+,,,
+Parameter,Value,Definition / use,Basis / status
+Optional goal safety buffer (REMOVED),0,Removed per approved decision; use exact PRD formula G = PV*(1+i)^(n/12).,Removed (0%)
+Savings annual return,0.03,Annual effective savings-account return.,Competition brief
+Debt annual return,0.07,Annual effective debt-fund return.,Competition brief
+Equity annual expected return,0.1,"Baseline expected-return input (10% p.a.); Normal_Feed is a separate synthetic demo path, not the expected-return assumption.",Prototype assumption; validate
+Savings risk score,0,Proxy risk score for allocation screening.,Prototype assumption
+Debt risk score,30,Proxy risk score for allocation screening.,Prototype assumption
+Equity risk score,100,Proxy risk score for allocation screening.,Prototype assumption
+Allocation candidate step (fixed),0.05,Candidate mixes are generated in fixed 5-percentage-point increments in this workbook; changing this cell does not alter the grid.,Fixed workbook setting
+Risk-minimisation funded-ratio threshold,0.95,Deterministic proxy for 'reasonable achievement'; this is NOT a success probability.,Unvalidated prototype setting
+Very predictable income reserve months,3,Emergency reserve target multiple.,Prototype assumption
+Mostly predictable income reserve months,4,Emergency reserve target multiple.,Prototype assumption
+Variable income reserve months,6,Emergency reserve target multiple.,Prototype assumption
+Income stability score: very predictable,100,Risk-capacity component.,Prototype rule
+Income stability score: mostly predictable,60,Risk-capacity component.,Prototype rule
+Income stability score: varies significantly,20,Risk-capacity component.,Prototype rule
+Emergency score: full reserve,100,Risk-capacity component.,Prototype rule
+Emergency score: 75% to under 100%,70,Risk-capacity component.,Prototype rule
+Emergency score: 50% to under 75%,40,Risk-capacity component.,Prototype rule
+Emergency score: under 50%,10,Risk-capacity component.,Prototype rule
+Surplus score: 30% or more,100,Risk-capacity component.,Prototype rule
+Surplus score: 20% to under 30%,80,Risk-capacity component.,Prototype rule
+Surplus score: 10% to under 20%,60,Risk-capacity component.,Prototype rule
+Surplus score: above 0% to under 10%,30,Risk-capacity component.,Prototype rule
+Surplus score: zero or negative,0,Risk-capacity component.,Prototype rule
+Risk capacity weight: income stability,0.4,Weight in risk-capacity score.,Prototype rule
+Risk capacity weight: emergency fund,0.3,Weight in risk-capacity score.,Prototype rule
+Risk capacity weight: monthly surplus,0.3,Weight in risk-capacity score.,Prototype rule
+Risk preference: protect money,20,Risk-tolerance score.,Prototype rule
+Risk preference: balance,60,Risk-tolerance score.,Prototype rule
+Risk preference: growth,100,Risk-tolerance score.,Prototype rule
+Duration risk limit: 6–12 months,20,Maximum permitted risk score.,Prototype rule
+Duration risk limit: 13–24 months,50,Maximum permitted risk score.,Prototype rule
+Duration risk limit: 25–36 months,75,Maximum permitted risk score.,Prototype rule
+Screen 9 shortfall-increase materiality threshold,0.05,Min shortfall increase as share of inflation-adjusted goal target to trigger Screen 9 when already below target.,Configurable MVP setting
+Minimum user age,18,Minimum valid age on Screen 0.,Approved rule
+Maximum user age,100,Configurable upper bound for age on Screen 0.,Configurable MVP setting

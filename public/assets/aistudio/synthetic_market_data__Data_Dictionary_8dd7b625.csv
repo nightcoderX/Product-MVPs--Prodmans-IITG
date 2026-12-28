@@ -1,0 +1,18 @@
+﻿field,type,unit_or_format,meaning,validation_or_handling
+scenario_id,string,ID,Stable unique scenario identifier.,Must match Scenario_Catalog.
+event_type,enum,text,Type of event to apply.,Application must support event type; reject unknown types.
+start_month,integer,1–24,First simulated month affected.,Must be >=1 and <=24.
+end_month,integer,1–24,Last simulated month affected.,Must be >= start_month and <=24.
+metric,string,snake_case,Parameter affected by event.,Must be in application allow-list.
+value,number,depends on unit,Event value.,Validate range and unit before applying.
+unit,enum,"decimal_return, multiplier, decimal_per_year",Interpretation of value.,Never infer unit.
+scope,enum,"equity_sleeve_only, future_savings_accrual, future_debt_accrual, goal_target_only, income_and_contribution_capacity, new_contributions_only",What part of plan may be affected.,Never broaden scope to entire portfolio.
+equity_monthly_return,decimal,e.g. 0.01 = +1%,Monthly equity sleeve return.,"Return is a decimal, not percentage points. Event multipliers multiply onto (1 + r_normal) with drifting sleeves (no automatic rebalancing)."
+equity_index_start_1000,number,index points,Synthetic illustrative index level.,Display-only; not Nifty and not used as portfolio value.
+annual_goal_inflation,decimal,e.g. 0.05 = 5%,Annual goal cost inflation assumption.,Recalculate goal target; do not apply to portfolio.
+annual_savings_return_delta,decimal,e.g. -0.005 = -0.5 percentage points,Change in annual savings return assumption.,Apply to future accrual only (months 7-24; baseline in 25-36) and floor at zero. M14 (+0.75pp) is disabled until upper bound is configured.
+annual_debt_return_delta,decimal,e.g. -0.005 = -0.5 percentage points,Change in annual debt return assumption.,Apply to future accrual only (months 7-24; baseline in 25-36) and floor at zero. M14 (+0.75pp) is disabled until upper bound is configured.
+monthly_income_multiplier,multiplier,0 = no income; 1.2 = +20%,Scenario change to monthly income.,Recompute surplus and affordable contribution.
+contribution_multiplier,multiplier,0 = pause contributions,Scenario change to new contributions.,Do not withdraw emergency savings automatically.
+data_status,enum,SYNTHETIC_NOT_LIVE,Provenance label.,Must be visible in UI wherever feed is displayed.
+goal_inflation_schedule_override,event_type,text,Overrides goal inflation for specified month window only.,"For this scenario, year 1 is 10% and year 2 remains baseline 5%; compute target from user goal cost."

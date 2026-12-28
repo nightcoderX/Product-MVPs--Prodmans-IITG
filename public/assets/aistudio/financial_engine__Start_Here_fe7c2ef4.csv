@@ -1,0 +1,19 @@
+﻿FINANCIAL ENGINE | Prototype workbook,
+Formula-driven model for the goal-planning product. Blue cells are editable inputs; calculated outputs update in Excel or Google Sheets.,
+,
+Workbook guide,
+Inputs,"Edit user, goal and financial inputs. Optional sample persona: Rohan, age 24 (software developer, 24-month motorcycle goal). Missing inputs remain blank and unassessed."
+Assumptions,"Review editable rates, reserve multiples, risk scores and allocation thresholds."
+Core Engine,"Calculates target, emergency reserve, corpus, affordability, required contribution, projection and risk scores."
+Allocation Engine,Compares savings/debt/equity combinations under the permitted-risk constraint. No success probability is fabricated.
+Scenarios,"Quick what-if analysis for contribution, timeline, inflation and debt return."
+Validation,"Lists case facts, missing information and model limitations."
+,
+,
+Important boundaries,
+•,Only savings and investments explicitly earmarked for the goal count towards the goal corpus. Emergency savings are separate and protected.
+•,"No missing inputs are inferred for Rohan (PRD sample persona). Essential expenses, income, goal cost, savings, emergency balance, stability and risk preference must be entered."
+•,No optionalSafetyBuffer is applied; exact PRD formula G = PV*(1+i)^(n/12) is used. Zero essential expenses triggers a review flag; zero income blocks normal strategy generation.
+•,The brief specifies 3% savings and 7% debt returns. Equity is market-dependent; 10% is the baseline expected equity return assumption (not guaranteed). Normal_Feed is a separate synthetic demo path.
+•,"Risk scores, allocation risk proxies, emergency reserve multiples and thresholds are prototype assumptions, not validated investment-advisory standards."
+•,Success probability is not displayed. Expected-value projections are not probabilities and are not guarantees.

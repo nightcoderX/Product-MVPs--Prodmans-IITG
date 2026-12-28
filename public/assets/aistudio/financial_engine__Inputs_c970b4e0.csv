@@ -1,0 +1,21 @@
+﻿USER INPUTS,,,
+"Optional ""Try sample persona"" prefills ONLY Rohan's 5 known PRD fields (Name, Age=24, Employment=Software developer, Goal=Motorcycle, Duration=24m). All financial, expense, emergency and risk inputs remain blank.",,,
+,,,
+Input,Value,Guidance,Source / status
+User name,Rohan,Sample user.,PRD optional sample persona
+Age,24,"Years (min 18, configurable max 100).",PRD optional sample persona
+City,,Location.,Not specified in PRD; do not infer
+Employment,Software developer,Occupation.,PRD optional sample persona (Salaried)
+Monthly take-home income,,₹ per month.,Not specified for Rohan; must be entered (zero income blocks normal strategy)
+Monthly essential expenses,,₹ per month. Required to verify affordability.,Not supplied; must be entered
+Goal name,Motorcycle,Goal being planned.,PRD optional sample persona
+Current goal cost,,₹ today; engine calculates future cost.,Not specified for Rohan; must be entered
+Goal duration (months),24,"Choose 6, 12, 18, 24 or 36.",Competition brief
+Annual goal inflation,0.05,Expected annual increase in goal price.,Competition brief
+Goal-specific savings,,₹ already earmarked for this goal.,Not specified for Rohan; must be entered
+Goal-specific investments,,₹ current market value earmarked for this goal.,Not specified for Rohan; must be entered
+Current emergency savings,,₹ held separately for emergencies.,Not supplied; must be entered
+Income stability,Not assessed,Very predictable / Mostly predictable / Varies significantly.,Not supplied
+Risk preference,Not assessed,Protecting money / Balancing safety and growth / Growth despite fluctuations.,Not supplied
+Maximum monthly contribution capacity,,"₹ per month. A ceiling, not an amount to exceed.",Not specified for Rohan; must be entered
+Provisional case-plan monthly contribution,,Removed provisional Aarav value; do not infer missing inputs.,Not specified for Rohan

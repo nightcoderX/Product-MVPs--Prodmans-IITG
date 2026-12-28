@@ -1,0 +1,38 @@
+﻿CORE FINANCIAL ENGINE,,
+Outputs are formula-driven. Emergency savings are protected and excluded from goal corpus.,,
+,,
+Metric,Result,Calculation / interpretation
+Goal duration (months),=Inputs!B13,User-selected duration.
+Annual goal inflation,=Inputs!B14,Input assumption.
+Inflation-adjusted goal cost,=Inputs!B12*(1+Inputs!B14)^(Inputs!B13/12),Current goal cost × (1 + annual inflation)^(months/12).
+Optional safety buffer,0,Removed per approved decision (no 1% safety buffer).
+Goal target (no buffer),=B7,Exact PRD formula: inflation-adjusted goal target with no safety buffer.
+Required emergency reserve months,"=IF(Inputs!B18=""Very predictable"",Assumptions!B14,IF(Inputs!B18=""Mostly predictable"",Assumptions!B15,IF(Inputs!B18=""Varies significantly"",Assumptions!B16,"""")))",3 / 4 / 6 months by income stability; blank if unassessed.
+Required emergency reserve,"=IF(OR(B10="""",Inputs!B10=""""),"""",Inputs!B10*B10)",Essential expenses × required months.
+Emergency reserve shortfall,"=IF(OR(B11="""",Inputs!B17=""""),"""",MAX(0,B11-Inputs!B17))",Shown separately; never used to fund the goal.
+Existing goal corpus,=SUM(Inputs!B15:B16),Only goal-earmarked savings and investments.
+Monthly surplus,"=IF(Inputs!B10="""","""",Inputs!B9-Inputs!B10)",Take-home income − essential expenses.
+Affordable monthly contribution,"=IF(B14="""","""",MIN(Inputs!B20,MAX(0,B14)))",Minimum of declared maximum and non-negative monthly surplus.
+Affordability status,"=IF(B14="""",""Pending expenses input"",IF(B14<0,""No monthly surplus"",IF(B15<Inputs!B20,""Capped by monthly surplus"",""Within stated capacity"")))",Do not certify affordability while expenses are missing.
+Savings annual return,=Assumptions!B6,Competition brief.
+Debt annual return,=Assumptions!B7,Competition brief.
+Equity annual expected return,=Assumptions!B8,Illustrative only; market-dependent.
+Savings monthly effective rate,=(1+B17)^(1/12)-1,Annual effective return converted to monthly effective rate.
+Debt monthly effective rate,=(1+B18)^(1/12)-1,Annual effective return converted to monthly effective rate.
+Equity monthly effective rate,=(1+B19)^(1/12)-1,Annual effective return converted to monthly effective rate.
+Required monthly contribution — savings only,"=IF(B9<=B13,0,IF(B20=0,(B9-B13)/B5,(B9-B13*(1+B20)^B5)/(((1+B20)^B5-1)/B20)))",Month-end contributions; savings-only return.
+Required monthly contribution — debt only,"=IF(B9<=B13,0,IF(B21=0,(B9-B13)/B5,(B9-B13*(1+B21)^B5)/(((1+B21)^B5-1)/B21)))",Month-end contributions; debt-only return.
+Provisional case-plan projected value — savings-only,"=IF(B20=0,B13+Inputs!B21*B5,B13*(1+B20)^B5+Inputs!B21*(((1+B20)^B5-1)/B20))","Uses stated ₹3,000/month while expenses are unknown; provisional only."
+Provisional case-plan funding shortfall,"=MAX(0,B9-B25)",Planning target less provisional projected value.
+Provisional case-plan funded ratio,"=IF(B9=0,0,B25/B9)",Provisional projected value ÷ planning target.
+Required monthly contribution — debt-only (non-negative cross-check),"=IF(B21=0,MAX(0,(B9-B13)/B5),MAX(0,(B9-B13*(1+B21)^B5)/(((1+B21)^B5-1)/B21)))","Compare with stated ₹3,000 ceiling; not an affordability override."
+Additional monthly amount above stated capacity,"=MAX(0,B28-Inputs!B20)",Positive means debt-only required contribution exceeds stated capacity.
+Income stability score,"=IF(Inputs!B18=""Very predictable"",Assumptions!B17,IF(Inputs!B18=""Mostly predictable"",Assumptions!B18,IF(Inputs!B18=""Varies significantly"",Assumptions!B19,"""")))",Unassessed if unanswered.
+Emergency fund adequacy score,"=IF(OR(B11="""",Inputs!B17=""""),"""",IF(B11=0,""REVIEW_REQUIRED"",IF(Inputs!B17/B11>=1,Assumptions!B20,IF(Inputs!B17/B11>=0.75,Assumptions!B21,IF(Inputs!B17/B11>=0.5,Assumptions!B22,Assumptions!B23)))))",Based on proportion of required reserve funded; zero essential expenses triggers a review flag (do not silently assign 100).
+Monthly surplus score,"=IF(OR(B14="""",Inputs!B9=0),"""",IF(B14/Inputs!B9>=0.3,Assumptions!B24,IF(B14/Inputs!B9>=0.2,Assumptions!B25,IF(B14/Inputs!B9>=0.1,Assumptions!B26,IF(B14/Inputs!B9>0,Assumptions!B27,Assumptions!B28)))))","Based on surplus as a share of income; zero income triggers paused state: ""Planning paused — monthly income is required to generate an investment strategy."" (No risk score or zero allocation generated.)"
+Risk capacity score,"=IF(OR(B30="""",B31="""",B31=""REVIEW_REQUIRED"",B32=""""),"""",Assumptions!B29*B30+Assumptions!B30*B31+Assumptions!B31*B32)","Weighted: 40% income stability, 30% emergency fund, 30% surplus."
+Risk tolerance score,"=IF(Inputs!B19=""Protecting my money"",Assumptions!B32,IF(Inputs!B19=""Balancing safety and growth"",Assumptions!B33,IF(Inputs!B19=""Growing my money, even with fluctuations"",Assumptions!B34,"""")))",Based on user's stated preference.
+Goal-duration risk limit,"=IF(B5<=12,Assumptions!B35,IF(B5<=24,Assumptions!B36,Assumptions!B37))",Maximum risk score based on goal horizon.
+Permitted risk score,"=IF(OR(B33="""",B34="""",B35=""""),"""",MIN(B33,B34,B35))","Minimum of risk capacity, risk tolerance and duration limit."
+,,
+,,

@@ -1,0 +1,18 @@
+﻿check_id,check,result,details
+QA01,Scenario IDs unique,PASS,17 scenario IDs; all unique.
+QA02,Every event references known scenario,PASS,All normalized events map to Scenario_Catalog.
+QA03,Month ranges within 1–24,PASS,All event windows valid.
+QA04,Equity shocks scoped to equity sleeve,PASS,Equity shocks cannot directly reduce savings/debt sleeves.
+QA05,Income events do not prescribe fixed contribution,PASS,Contribution capacity must be recalculated from user inputs.
+QA06,No fixed user corpus or target in runtime data,PASS,"No Aarav starting corpus, monthly saving or fixed bike target included."
+QA07,No probability field,PASS,Dataset does not imply probability-of-success modelling.
+QA08,Normal feed is labelled synthetic,PASS,Every row has explicit synthetic provenance.
+QA09,Normal feed has 24 ticks,PASS,Ticks 1–24.
+QA10,V-shaped recovery reverses -12% approximately,PASS,Compounded equity price movement approximately returns to starting level.
+QA11,Inflation shock preserves year-2 baseline,PASS,S03 and M16 explicitly set year 1 to 10% and year 2 to 5%; no hard-coded goal amount.
+QA12,Scenario event scopes are explicit,PASS,Every event has an allow-listed scope.
+QA13,No fixed contribution prescriptions in scenario catalogue,PASS,All contribution changes are generated from current user inputs by the financial engine.
+QA14,M14 disabled pending upper rate bound,PASS,M14 flagged DISABLED in Scenario_Catalog and Scenario_Events until upper bound configured.
+QA15,Months 25-36 revert to baseline,PASS,No synthetic event auto-extends past month 24.
+QA16,Drifting-sleeve contribution rule,PASS,"New month-end contributions follow original target weights (ws, wd, we); existing sleeves drift without rebalancing."
+QA17,Screen 9 shortfall-increase threshold,PASS,Configurable 5% of inflation-adjusted goal target; upside rallies never trigger risk alerts.

@@ -1,0 +1,6 @@
+{
+  "name": "GoalEngine",
+  "description": "Deterministic goal-based investment planning and adaptation web application for young first-time earners in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,23 @@
+﻿VALIDATION & SAMPLE CASE CHECKS,,
+"Review source facts, missing information and outputs before presenting the engine.",,
+,,
+Check,Expected / current treatment,Validation note
+Example formula check (no buffer),"₹1,32,300","Example: ₹1,20,000 × 1.05² = ₹1,32,300 (nearest rupee); internal precision retained."
+Optional goal safety buffer,Removed (0%),Use exact PRD formula G = PV*(1+i)^(n/12) with no buffer.
+Starting goal corpus,User-entered only,Only goal-earmarked savings/investments; emergency fund excluded; do not infer for Rohan.
+Monthly contribution,User-entered only,"Affordable = min(declared max, max(0, surplus)). Zero income blocks normal strategy."
+Savings return,3% p.a.,Competition brief.
+Debt return,7% p.a.,Competition brief.
+Equity return,10% p.a. baseline expected,Not guaranteed; Normal_Feed is a separate synthetic demo path.
+Risk assessment,Pending,"Income stability, emergency balance and risk preference are not provided."
+Equity eligibility,Blocked until risk inputs assessed,Do not infer capacity or tolerance from age/occupation.
+Success probability,Not displayed,No synthetic return-path simulation is implemented in this workbook.
+,,
+Live outputs,,
+Inflation-adjusted goal cost,='Core Engine'!B7,
+Goal target (no buffer),='Core Engine'!B9,
+Provisional projected value,='Core Engine'!B25,
+Provisional funded ratio,='Core Engine'!B27,
+Debt-only required contribution,='Core Engine'!B28,
+Extra above stated capacity,='Core Engine'!B29,
+Permitted risk score,='Core Engine'!B36,

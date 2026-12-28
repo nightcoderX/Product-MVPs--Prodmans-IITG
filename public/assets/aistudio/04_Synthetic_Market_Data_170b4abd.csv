@@ -1,0 +1,21 @@
+﻿04 — SYNTHETIC MARKET DATA | Application input specification,
+Purpose,Deterministic synthetic feed and event library for the goal-planning prototype.
+Status,"All values in this workbook are synthetic/illustrative. Not live market data, historical returns, forecasts or investment advice."
+User-specific calculations,"Never store a universal starting corpus, monthly contribution, goal target or fixed revised contribution here. Read these from the user's active plan."
+Data flow,Scenario definition → event application to user's plan → deterministic financial engine → Gemini explanation → user approval.
+Equity shock rule,"Equity market shocks multiply onto the normal monthly equity growth factor for the equity sleeve only (drifting sleeves with no automatic rebalancing and new month-end contributions allocated by original target weights (ws, wd, we)). If equity weight is 0%, direct impact is 0. Months 25-36 use baseline assumptions; M14 is disabled until its upper bound is configured."
+Rate change rule,Savings/debt rate changes affect future accrual from the specified month; do not retroactively change existing corpus unless a separately specified mark-to-market model exists.
+Income event rule,Income changes affect contribution capacity only after recalculating surplus and affordability. Never assume all salary change becomes contribution.
+Inflation event rule,"Inflation changes the goal target, not portfolio returns. Recalculate target from the user's current goal cost and remaining horizon."
+Scenario reproducibility,Scenario IDs and event parameters are fixed. Same input plan + same scenario ID + same engine version must produce the same output.
+Demo refresh,A 20-minute UI refresh is a demo clock only. It must not imply real market refresh or a real elapsed month.
+Source provenance,Scenario magnitudes and labels adapted from user-provided market_scenarios_v3_polished.xlsx. Historical reference values are not copied into the runtime feed.
+Model boundary,This dataset does not add probability-of-success modelling. Current engine remains deterministic expected-value based.
+,
+Sheet,Purpose
+Assumptions,Illustrative baseline parameters and explicit usage boundaries.
+Normal_Feed,24 deterministic synthetic monthly baseline ticks; not an actual index.
+Scenario_Catalog,Human-readable scenario metadata and product response intent.
+Scenario_Events,"Normalized machine-readable event instructions, scoped by asset/goal/income component."
+Data_Dictionary,"Field definitions, types, units and application handling."
+QA_Checks,Static validation checks performed on this dataset.

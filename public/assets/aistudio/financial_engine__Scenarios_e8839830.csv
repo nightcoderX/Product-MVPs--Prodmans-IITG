@@ -1,0 +1,15 @@
+﻿WHAT-IF SCENARIOS,,,
+"Edit the blue what-if values. Outputs are deterministic estimates, not forecasts or probabilities.",,,
+,,,
+Scenario input,Base case,What-if value,Notes
+Monthly contribution,=Inputs!B21,3000,Change contribution to see the effect on projected value.
+Goal duration (months),=Inputs!B13,36,"Test supported durations only: 6, 12, 18, 24 or 36 months."
+Annual inflation,=Inputs!B14,0.05,Change expected goal-price inflation.
+Portfolio / asset annual return (active blend or override),=Assumptions!B7,0.07,Screen 8 must support testing the user active allocation blend (or single-asset sensitivity).
+Goal cost today,=Inputs!B12,120000,Test a cheaper or more expensive goal.
+,,,
+,,,
+Scenario target (no buffer),=C9*(1+C7)^(C6/12),,Exact PRD formula without safety buffer.
+Scenario projected value,"=IF(C8=0,Inputs!B15+Inputs!B16+C5*C6,(Inputs!B15+Inputs!B16)*(1+C8)^(C6/12)+C5*(((1+C8)^(C6/12)-1)/((1+C8)^(1/12)-1)))",,
+Scenario funding gap,"=MAX(0,B12-B13)",,
+Scenario funded ratio,"=IF(B12=0,0,B13/B12)",,

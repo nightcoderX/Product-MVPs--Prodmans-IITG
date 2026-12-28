@@ -1,0 +1,14 @@
+﻿parameter,value,unit,status,application_rule
+baseline_savings_annual_return,0.03,decimal_per_year,illustrative_prototype_assumption,Use only as configurable baseline assumption; engine is source of truth.
+baseline_debt_annual_return,0.07,decimal_per_year,illustrative_prototype_assumption,Use only as configurable baseline assumption; not guaranteed.
+baseline_equity_annual_expected_return,0.1,decimal_per_year,illustrative_prototype_assumption,"Baseline expected equity return (10% p.a.); Normal_Feed is a separate synthetic demo path, not the expected-return assumption."
+baseline_goal_inflation,0.05,decimal_per_year,illustrative_prototype_assumption,Used by goal engine; scenario can override from specified month.
+baseline_repo_rate_display,0.06,decimal_per_year,display_only_synthetic,Not used directly to calculate portfolio returns.
+synthetic_equity_index_base,1000,index_points,synthetic_display_only,Not Nifty 50 and not an investable benchmark.
+demo_refresh_interval_minutes,20,minutes,ui_demo_only,Advances demo tick only; does not represent one real month passing.
+synthetic_horizon_months,24,months,prototype_scope,Scenario event library covers months 1-24; months 25-36 revert to baseline assumptions (no automatic extension).
+contribution_timing,month_end,convention,engine_convention,Use the financial engine's contribution timing; do not independently change it.
+tax_fees_exit_loads_included,False,boolean,excluded,"No tax, fees, exit loads or product-specific liquidity modelling."
+probability_of_success_available,False,boolean,not_supported,Do not calculate or display probability from this dataset.
+reassessment_shortfall_increase_threshold,0.05,decimal_of_target,configurable_mvp_setting,"When active plan is already below target, trigger Screen 9 if shortfall increases by >= 5% of inflation-adjusted goal target."
+new_contribution_allocation_rule,original_target_weights,rule,approved_mvp_rule,"Allocate each new month-end contribution by original target weights (ws, wd, we) while existing sleeves drift with no rebalancing."
